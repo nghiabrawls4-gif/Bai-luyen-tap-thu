@@ -1,0 +1,43 @@
+1. Biến màu ở :root để cả trang dùng chung 1 tông nhất quán */
+:root {
+  --primary-color: #1d4ed8;
+  --accent-color: #f59e0b;
+  --bg-soft: #f8fafc;
+  --text-dark: #1e293b;
+  --radius-card: 12px;
+}
+
+body {
+  color: var(--text-dark);
+  background-color: var(--bg-soft);
+}
+
+/* 2. Giữ ảnh sản phẩm cùng chiều cao nhưng KHÔNG bị méo mặt/hình */
+.product-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover; /* Cắt vừa khung thay vì kéo giãn méo ảnh */
+}
+
+/* 3. Card sản phẩm bo góc, bóng nhẹ và hiệu ứng :hover mượt */
+.product-card {
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+}
+
+/* 4. Media query bổ sung cho màn hình nhỏ (khi không chỉ dùng class Bootstrap) */
+@media (max-width: 768px) {
+  .hero-banner h1 {
+    font-size: 1.65rem;
+  }
+  .product-img {
+    height: 175px;
+  }
+}
