@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"> <!-- Hỗ trợ tiếng Việt có dấu -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Bắt buộc để responsive -->
+  <title>Cửa hàng công nghệ</title>
+  <!-- Nhúng Bootstrap cục bộ TRƯỚC, style.css riêng SAU -->
+  <link rel="stylesheet" href="./css/bootstrap.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- HEADER + NAV -->
+  <header class="site-header sticky-top">
+    <nav class="container navbar navbar-expand-lg">
+      <a class="navbar-brand fw-bold" href="#">TechMini</a>
+      <ul class="navbar-nav ms-auto d-flex flex-row gap-3">
+        <li><a class="nav-link" href="#catalog">Sản phẩm</a></li>
+        <li><a class="nav-link" href="#cart">Giỏ hàng (<span id="cart-count">0</span>)</a></li>
+        <li><a class="nav-link" href="#checkout">Thanh toán</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- BANNER: chứa duy nhất 1 thẻ h1 -->
+    <section id="banner" class="hero-banner py-5">
+      <div class="container">
+        <h1>Phụ kiện học tập giá sinh viên</h1>
+        <p>Giao nhanh nội thành · Đổi trả 7 ngày</p>
+        <a href="#catalog" class="btn btn-primary">Mua sắm ngay</a>
+      </div>
+    </section>
+
+    <!-- CATALOG: danh sách sản phẩm -->
+    <section id="catalog" class="py-5">
+      <div class="container">
+        <h2 class="mb-4">Danh mục sản phẩm</h2>
+        <div class="row g-3">
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="card h-100 product-card">
+              <img src="./images/sp1.jpg" class="card-img-top product-img" alt="Chuột không dây">
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title">Chuột không dây M220</h3>
+                <p class="price fw-bold text-primary">250.000 đ</p>
+                <!-- Gắn data-* để JS đọc chính xác mã, tên và GIÁ SỐ NGUYÊN (không có dấu chấm!) -->
+                <button
+                  type="button"
+                  class="btn btn-primary mt-auto btn-add-cart"
+                  data-id="sp1"
+                  data-name="Chuột không dây M220"
+                  data-price="250000"
+                >
+                  Thêm vào giỏ
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CART: bảng giỏ hàng -->
+    <section id="cart" class="py-5 bg-light">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="mb-0">Giỏ hàng của bạn</h2>
+          <button type="button" id="btn-clear-cart" class="btn btn-outline-danger btn-sm">
+            Làm trống giỏ
+          </button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-bordered bg-white align-middle">
+            <thead>
+              <tr>
+                <th>Sản phẩm</th>
+                <th>Đơn giá</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+                <th>Xóa</th>
+              </tr>
+            </thead>
+            <tbody id="cart-body">
+              <tr><td colspan="5" class="text-center text-muted">Giỏ hàng đang trống.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-end fs-5">Tạm tính: <strong id="cart-subtotal">0 đ</strong></p>
+        <p class="text-end fs-4">Tổng cộng: <strong id="cart-total">0 đ</strong></p>
+      </div>
+    </section>
+
+    <!-- CHECKOUT FORM: BẮT BUỘC có novalidate để JS tự hiện thông báo lỗi đẹp -->
+    <section id="checkout" class="py-5">
+      <div class="container">
+        <h2 class="mb-4">Thông tin đặt hàng</h2>
+        <form id="checkout-form" novalidate>
+          <div class="mb-3">
+            <!-- label for phải TRÙNG KHỚP với id của input -->
+            <label for="customer-name" class="form-label">Họ và tên *</label>
+            <input type="text" id="customer-name" class="form-control" placeholder="Nguyễn Văn A">
+            <small id="error-name" class="text-danger"></small>
+          </div>
+          <div class="mb-3">
+            <label for="customer-phone" class="form-label">Số điện thoại *</label>
+            <input type="tel" id="customer-phone" class="form-control" placeholder="0912345678">
+            <small id="error-phone" class="text-danger"></small>
+          </div>
+          <div class="mb-3">
+            <label for="customer-email" class="form-label">Email *</label>
+            <input type="email" id="customer-email" class="form-control" placeholder="sinhvien@example.com">
+            <small id="error-email" class="text-danger"></small>
+          </div>
+          <button type="submit" class="btn btn-success">Xác nhận đặt hàng</button>
+          <div id="order-message" class="mt-3"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-4 bg-dark text-white text-center">
+    <p class="mb-0">&copy; 2025 TechMini Store — Đồ án thực hành Web</p>
+  </footer>
+  <script src="./js/script.js"></script>
+</body>
+</html>
